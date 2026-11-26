@@ -1,4 +1,4 @@
-const waveTexts = document.querySelectorAll('.celebration h1, .invitation-subtitle, .anniversary h2, .program h2, .photo-card figcaption, .closing p');
+const waveTexts = document.querySelectorAll('.celebration h1, .invitation-subtitle, .anniversary h2, .anniversary p, .program h2, .photo-card figcaption, .closing p, .institution, .institution strong, .detail p, .detail strong, .schedule-row time, .schedule-row > span');
 
 waveTexts.forEach((element) => {
   element.setAttribute('aria-label', element.textContent.replace(/\s+/g, ' ').trim());
