@@ -6,18 +6,23 @@ waveTexts.forEach((element) => {
   Array.from(element.childNodes).forEach((node) => {
     if (node.nodeType !== Node.TEXT_NODE) return;
     const fragment = document.createDocumentFragment();
-    Array.from(node.textContent).forEach((character) => {
-      if (character === ' ') {
-        fragment.appendChild(document.createTextNode(character));
+    node.textContent.split(/(\s+)/).forEach((word) => {
+      if (/^\s+$/.test(word)) {
+        fragment.appendChild(document.createTextNode(word));
         return;
       }
-      const letter = document.createElement('span');
-      letter.className = 'wave-letter';
-      letter.setAttribute('aria-hidden', 'true');
-      letter.style.setProperty('--wave-delay', `${position * -0.08}s`);
-      letter.textContent = character;
-      fragment.appendChild(letter);
-      position += 1;
+      const group = document.createElement('span');
+      group.className = 'wave-word';
+      group.setAttribute('aria-hidden', 'true');
+      Array.from(word).forEach((character) => {
+        const letter = document.createElement('span');
+        letter.className = 'wave-letter';
+        letter.style.setProperty('--wave-delay', `${position * -0.08}s`);
+        letter.textContent = character;
+        group.appendChild(letter);
+        position += 1;
+      });
+      fragment.appendChild(group);
     });
     node.replaceWith(fragment);
   });
